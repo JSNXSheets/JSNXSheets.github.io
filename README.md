@@ -6,16 +6,18 @@ JSNXSheets is an independent, local-first spreadsheet application and portable w
 
 The application combines a multi-worksheet editing environment, an independently implemented formula engine, Excel and Kendo-style workbook interchange, and persistent, self-contained workbook version history. Its compact, single-file delivery is a deployment advantage—not a restriction to basic spreadsheet functionality.
 
+> **Important update (December 2, 2026):** Upgrade to Local v78.2 or Cloud v11.9. Earlier builds may replace cells outside the intended selection. Find and Replace now preserves the selected scope, including nonadjacent selections, and rechecks boundaries before modification. Review workbooks previously edited with Replace All against saved revisions or independent backups; this update does not automatically undo earlier changes.
+
 ## Get started
 
-**Current public evaluation previews: JSNXSheets Local v78.1 and Cloud v11.8**
+**Current public evaluation previews: JSNXSheets Local v78.2 and Cloud v11.9**
 
-- [Launch JSNXSheets Local in your browser](https://jsnxsheets.github.io/downloads/JSNXSheets-Local-v78.1.html)
+- [Launch JSNXSheets Local in your browser](https://jsnxsheets.github.io/downloads/JSNXSheets-Local-v78.2.html)
 - [Download for offline use](https://jsnxsheets.github.io/) — use the Download Local button on the project website.
-- [Launch JSNXSheets Cloud v11.8](https://jsnxsheets.github.io/downloads/JSNXSheets-Cloud-v11.8.html) — independent, unofficial MEGA integration; provider approval has not been received.
-- [Cloud v11.8 self-contained Builder](https://jsnxsheets.github.io/downloads/JSNXSheets-Cloud-v11.8-Builder.html)
+- [Launch JSNXSheets Cloud v11.9](https://jsnxsheets.github.io/downloads/JSNXSheets-Cloud-v11.9.html) — independent, unofficial MEGA integration; provider approval has not been received.
+- [Cloud v11.9 self-contained Builder](https://jsnxsheets.github.io/downloads/JSNXSheets-Cloud-v11.9-Builder.html)
 - [Read the User Guide](https://jsnxsheets.github.io/help/)
-- [View the application source](downloads/JSNXSheets-Local-v78.1.html)
+- [View the application source](downloads/JSNXSheets-Local-v78.2.html)
 
 Microsoft Edge is the primary tested browser. For disconnected environments, download the standalone HTML file, save it locally, and open it directly in a supported browser. No installation, local web server, account, or external JavaScript runtime library is required for the Local edition.
 
@@ -28,9 +30,9 @@ GitHub Pages delivers the application itself; workbook processing takes place in
 | Workbook management | Multiple worksheets; create, rename, color, reorder and delete tabs; local file opening, saving and drag-and-drop import; independent application windows. |
 | Editing | Cell and formula bars, rectangular and nonadjacent selections, row and column operations, fill/copy and number/date series, relative and absolute references, Undo/Redo. |
 | Clipboard | Copy and paste, paste values, values plus number formats, formatting only, transposed values and transposed linked formulas. |
-| Calculations | Independent formula engine with 193 recognized function names in v78.1, including conditional aggregation, lookup, date and financial calculations; cross-sheet references and formula diagnostics. |
+| Calculations | Independent formula engine with 193 recognized function names in v78.2, including conditional aggregation, lookup, date and financial calculations; cross-sheet references and formula diagnostics. |
 | Formatting | Fonts, sizes, bold, italic, underline, alignment, wrapping, fill and text colors, borders, merged cells, currency, date, percentage and custom numeric formats. |
-| Data management | Find and replace, result-aware color matches, filtering, sorting by up to four levels, conversion of formulas to values and True Text. |
+| Data management | Selection-scoped Find and Replace, result-aware color matches, filtering, sorting by up to four levels, conversion of formulas to values and True Text. |
 | Worksheet presentation | Adjustable row heights and column widths, auto-fit, frozen panes, gridline controls, worksheet zoom from 25% to 200%, remembered cell and scroll positions. |
 | Cell annotations | Plain-text cell comments, corner indicators, hover/click display, workbook-wide comment finder, Excel Notes import/export. |
 | Printing | Current worksheet, selected cells or a custom range; Letter/A4, portrait/landscape, fit to width, optional headings/gridlines and PDF output through the browser. |
@@ -58,7 +60,7 @@ The format profile is `JSNXSheets.Workbook`. It uses ZIP STORE or DEFLATE compre
 
 A Published export does not change the working file or its save destination. Published workbooks remain editable; publication is not access control, encryption or a comprehensive privacy scrubber.
 
-Current v78.1 implementation limits are **256 MiB of uncompressed JSON per revision** and **512 MiB for the complete archive**. Older readers may reject larger workbooks or the additional entries in draft JSNX 1.1.
+Current v78.2 implementation limits are **256 MiB of uncompressed JSON per revision** and **512 MiB for the complete archive**. Older readers may reject larger workbooks or the additional entries in draft JSNX 1.1.
 
 ### Persistent version history
 
@@ -104,7 +106,7 @@ The original encrypted workbook remains unchanged. Saving or exporting the impor
 
 **Local edition (available):** standalone HTML/CSS/JavaScript, client-side workbook processing, local or user-selected file storage, and operation in disconnected environments. No account or dedicated application server is required. The Local build has a restrictive content security policy that prohibits network connections by the application.
 
-**Cloud edition (public evaluation preview, v11.8):** shares the Local workbook architecture and adds optional direct MEGA.io storage integration, verified workbook transfers, Fast/Strict verification modes, optional protected session restoration and nonintrusive background Auto Save. Edits made during an automatic upload remain pending for the next save. The standard build loads the pinned, independent MIT-licensed MEGAJS 1.3.10 SDK; the separate Builder verifies and embeds the SDK into a self-contained HTML copy. Internet access is still required for MEGA authentication and transfers.
+**Cloud edition (public evaluation preview, v11.9):** shares the Local workbook architecture and adds optional direct MEGA.io storage integration, verified workbook transfers, Fast/Strict verification modes, optional protected session restoration and nonintrusive background Auto Save. Edits made during an automatic upload remain pending for the next save. The standard build loads the pinned, independent MIT-licensed MEGAJS 1.3.10 SDK; the separate Builder verifies and embeds the SDK into a self-contained HTML copy. Internet access is still required for MEGA authentication and transfers.
 
 **Provider approval:** JSNXSheets Cloud is an independent, unofficial integration. MEGA approval has not been received. Use is subject to [MEGA's terms](https://mega.io/terms); continued API access is not assured. Do not rely on a Cloud preview as the sole copy of important data. See [Cloud Help](https://jsnxsheets.github.io/help/#cloud) for session protection, Auto Save, verification limitations and backup guidance.
 
