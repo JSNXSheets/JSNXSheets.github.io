@@ -8,12 +8,14 @@ The application combines a multi-worksheet editing environment, an independently
 
 ## Get started
 
-**Current public preview: JSNXSheets Local v78.0**
+**Current public evaluation previews: JSNXSheets Local v78.1 and Cloud v11.8**
 
-- [Launch JSNXSheets in your browser](https://jsnxsheets.github.io/downloads/JSNXSheets-Local-v78.0.html)
+- [Launch JSNXSheets Local in your browser](https://jsnxsheets.github.io/downloads/JSNXSheets-Local-v78.1.html)
 - [Download for offline use](https://jsnxsheets.github.io/) — use the Download Local button on the project website.
+- [Launch JSNXSheets Cloud v11.8](https://jsnxsheets.github.io/downloads/JSNXSheets-Cloud-v11.8.html) — independent, unofficial MEGA integration; provider approval has not been received.
+- [Cloud v11.8 self-contained Builder](https://jsnxsheets.github.io/downloads/JSNXSheets-Cloud-v11.8-Builder.html)
 - [Read the User Guide](https://jsnxsheets.github.io/help/)
-- [View the application source](downloads/JSNXSheets-Local-v78.0.html)
+- [View the application source](downloads/JSNXSheets-Local-v78.1.html)
 
 Microsoft Edge is the primary tested browser. For disconnected environments, download the standalone HTML file, save it locally, and open it directly in a supported browser. No installation, local web server, account, or external JavaScript runtime library is required for the Local edition.
 
@@ -23,17 +25,17 @@ GitHub Pages delivers the application itself; workbook processing takes place in
 
 | Area | Capabilities |
 | --- | --- |
-| Workbook management | Multiple worksheets; create, rename, color, reorder and delete tabs; local file opening, saving and drag-and-drop import. |
+| Workbook management | Multiple worksheets; create, rename, color, reorder and delete tabs; local file opening, saving and drag-and-drop import; independent application windows. |
 | Editing | Cell and formula bars, rectangular and nonadjacent selections, row and column operations, fill/copy and number/date series, relative and absolute references, Undo/Redo. |
 | Clipboard | Copy and paste, paste values, values plus number formats, formatting only, transposed values and transposed linked formulas. |
-| Calculations | Independent formula engine with 193 recognized function names in v78.0, including conditional aggregation, lookup, date and financial calculations; cross-sheet references and formula diagnostics. |
+| Calculations | Independent formula engine with 193 recognized function names in v78.1, including conditional aggregation, lookup, date and financial calculations; cross-sheet references and formula diagnostics. |
 | Formatting | Fonts, sizes, bold, italic, underline, alignment, wrapping, fill and text colors, borders, merged cells, currency, date, percentage and custom numeric formats. |
 | Data management | Find and replace, result-aware color matches, filtering, sorting by up to four levels, conversion of formulas to values and True Text. |
 | Worksheet presentation | Adjustable row heights and column widths, auto-fit, frozen panes, gridline controls, worksheet zoom from 25% to 200%, remembered cell and scroll positions. |
 | Cell annotations | Plain-text cell comments, corner indicators, hover/click display, workbook-wide comment finder, Excel Notes import/export. |
 | Printing | Current worksheet, selected cells or a custom range; Letter/A4, portrait/landscape, fit to width, optional headings/gridlines and PDF output through the browser. |
 | Recovery | Persistent JSNX revision history, rollback, configurable retention, export of historical snapshots, history-free Published copies. |
-| Productivity | Selection-specific context menus, single-level flyouts, keyboard shortcuts, quick colors, floating calculator, status indicators and embedded offline Help. |
+| Productivity | Selection-specific context menus, single-level flyouts, keyboard shortcuts, quick colors, floating calculator, status indicators, new-window toolbar control and embedded offline Help. |
 | Diagnostics | Formula audit, XLSX import compatibility report, workbook size audit and approximate browser heap measurements where available. |
 
 The current editable grid supports up to **10,000 rows and 70 columns per worksheet**, with column widths up to **1,790 logical pixels**. Practical capacity depends on the workbook's complexity, browser and available memory. Virtualized worksheet rendering and incremental Undo for supported formatting operations reduce unnecessary work.
@@ -56,7 +58,7 @@ The format profile is `JSNXSheets.Workbook`. It uses ZIP STORE or DEFLATE compre
 
 A Published export does not change the working file or its save destination. Published workbooks remain editable; publication is not access control, encryption or a comprehensive privacy scrubber.
 
-Current v78.0 implementation limits are **256 MiB of uncompressed JSON per revision** and **512 MiB for the complete archive**. Older readers may reject larger workbooks or the additional entries in draft JSNX 1.1.
+Current v78.1 implementation limits are **256 MiB of uncompressed JSON per revision** and **512 MiB for the complete archive**. Older readers may reject larger workbooks or the additional entries in draft JSNX 1.1.
 
 ### Persistent version history
 
@@ -92,11 +94,19 @@ Traditional Excel Notes are exchanged as plain text; threaded comments, original
 
 Keep the source workbook and verify important calculations and formatting after conversion. Use the built-in Formula Audit and XLSX import report to identify compatibility concerns.
 
+### Password-encrypted Excel import
+
+Both current editions detect supported password-encrypted XLSX files and prompt for the password. Office Agile Encryption 4.4 with AES-CBC is supported, including password and payload integrity verification. Decryption occurs within the browser; the password is not intentionally stored or transmitted. Standard/legacy Office encryption, certificate encryption and enterprise rights management are not supported.
+
+The original encrypted workbook remains unchanged. Saving or exporting the imported workbook requires acknowledging that the output will not retain password encryption. Native JSNX encryption and encrypted XLSX export are not implemented.
+
 ## Architecture and project direction
 
 **Local edition (available):** standalone HTML/CSS/JavaScript, client-side workbook processing, local or user-selected file storage, and operation in disconnected environments. No account or dedicated application server is required. The Local build has a restrictive content security policy that prohibits network connections by the application.
 
-**Cloud edition (not publicly available):** a separate edition under development sharing the workbook architecture, with direct client-side cloud storage integration. Public distribution is pending third-party API review. The Cloud application and its builder are not distributed by this repository.
+**Cloud edition (public evaluation preview, v11.8):** shares the Local workbook architecture and adds optional direct MEGA.io storage integration, verified workbook transfers, Fast/Strict verification modes, optional protected session restoration and nonintrusive background Auto Save. Edits made during an automatic upload remain pending for the next save. The standard build loads the pinned, independent MIT-licensed MEGAJS 1.3.10 SDK; the separate Builder verifies and embeds the SDK into a self-contained HTML copy. Internet access is still required for MEGA authentication and transfers.
+
+**Provider approval:** JSNXSheets Cloud is an independent, unofficial integration. MEGA approval has not been received. Use is subject to [MEGA's terms](https://mega.io/terms); continued API access is not assured. Do not rely on a Cloud preview as the sole copy of important data. See [Cloud Help](https://jsnxsheets.github.io/help/#cloud) for session protection, Auto Save, verification limitations and backup guidance.
 
 JSNXSheets is designed around portability, data ownership and practical deployment. Its compact single-file application and standard ZIP/JSON container make it possible to retain both the tool and the workbook without dependence on a proprietary hosted editing service.
 
@@ -106,8 +116,8 @@ Read the [online User Guide](https://jsnxsheets.github.io/help/) or use the Help
 
 Questions, concerns, bug reports and feature requests are welcome at **[JSNXSheets@pm.me](mailto:JSNXSheets@pm.me)**. Include the application version, browser, operating system, file format, reproduction steps and exact error message. Use a small non-sensitive example if possible. Never send passwords, recovery keys or confidential workbook data.
 
-The Local edition is available without charge as a public preview, under the distribution and warranty notice in Help → About & Licenses. No open-source license has been selected. The source is available for inspection; public visibility does not itself grant unrestricted rights to redistribute or modify the software. Verify important results and maintain separate backups.
+Both editions are available without charge as public evaluation previews, under the distribution and warranty notice in Help → About & Licenses. No open-source license has been selected. The source is available for inspection; public visibility does not itself grant unrestricted rights to redistribute or modify the software. Verify important results and maintain separate backups.
 
-JSNXSheets is an independent project. References to Microsoft Excel, Telerik Kendo, Standard Notes, GitHub and MEGA describe interoperability, hosting or intended integration and do not imply affiliation or endorsement.
+JSNXSheets is an independent project. References to Microsoft Excel, Telerik Kendo, Standard Notes, GitHub and MEGA describe interoperability, hosting or integration and do not imply affiliation or endorsement.
 
 [Project website](https://jsnxsheets.github.io/) · [User Guide](https://jsnxsheets.github.io/help/) · [Support](mailto:JSNXSheets@pm.me)
