@@ -1,6 +1,6 @@
 # JSNX encryption envelope v1 — release candidate specification
 
-Status: implemented in JSNXSheets Local v78.3 and Cloud v11.10; interoperability/release acceptance pending. This independently implementable specification describes the outer encryption envelope, not a change to the existing ZIP/JSON JSNX 1.0 or 1.1 container. All integers are unsigned little-endian. The .jsnx extension is unchanged.
+Status: implemented in JSNXSheets Local v78.3 and Cloud v11.10; interoperability/release acceptance pending. This independently implementable specification describes the outer encryption envelope, not a change to the existing ZIP/JSON JSNX 1.0 or 1.1 container. All integers are unsigned little-endian. The envelope is filename-independent. JSNXSheets RC5 (Local v78.7 / Cloud v11.14) uses .jsnxs for new workbooks and continues reading legacy .jsnx. The JSNXDocs .jsnxd extension uses the shared envelope architecture; the document profile remains a separate development workstream. See the [JSNX Format Family](https://jsnxsheets.github.io/format/) for current migration and recovery guidance.
 
 ## 1. Wire format
 
@@ -36,13 +36,13 @@ file = header || ciphertext_and_tag
 
 ## 3. Independent recovery
 
-No spreadsheet engine is required. Use either included `JSNX-Recovery.html` in a local browser with Web Crypto available, or `jsnx-recover.py` in Python 3 with the independent `cryptography` package installed. Both recover the exact original ZIP. The browser utility operates offline and uses no external libraries; Python has no network requirement once its prerequisite is installed. The Python command prompts privately for the password:
+No spreadsheet engine is required. Use either the current [JSNX Family Recovery v1.1](../downloads/JSNX-Recovery-Family-v1.1.html) in a local browser with Web Crypto available, or [the corresponding Python recovery script](../downloads/jsnx-recover-family-v1.1.py) in Python 3 with the independent `cryptography` package installed. Both recover the exact original ZIP. The browser utility operates offline and uses no external libraries; Python has no network requirement once its prerequisite is installed. The Python command prompts privately for the password:
 
 ```sh
 python jsnx-recover.py workbook.jsnx recovered.zip
 ```
 
-Then extract `Workbook.json` and any `History/` entries with WinZip, 7-Zip, or a standard ZIP utility. The recovered ZIP and JSON are **unencrypted**. Store them appropriately. The tool is a decryption utility, not a full spreadsheet-format validator; authenticate first, then follow the native JSNX limits and normal archive safety rules when parsing. Older JSNXSheets releases cannot open encrypted envelopes; unencrypted JSNX 1.0/1.1 remains unchanged.
+Then extract the profile's active JSON payload (`Workbook.json` for Sheets), `Manifest.json` and any `History/` entries with WinZip, 7-Zip, or a standard ZIP utility. The recovered ZIP and JSON are **unencrypted**. Store them appropriately. The tool is a decryption utility, not a full spreadsheet-format validator; authenticate first, then follow the native JSNX limits and normal archive safety rules when parsing. Older JSNXSheets releases cannot open encrypted envelopes; unencrypted JSNX 1.0/1.1 remains unchanged.
 
 ## 4. Test vector / independent verification
 
