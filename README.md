@@ -8,14 +8,14 @@ The application combines a multi-worksheet editing environment, an independently
 
 ## Get started
 
-**Current owner-approved stable release candidate (RC3): JSNXSheets Local v78.5 and Cloud v11.12**
+**Current owner-approved stable release candidate (RC5): JSNXSheets Local v78.7 and Cloud v11.14**
 
-- [Launch JSNXSheets Local in your browser](https://jsnxsheets.github.io/downloads/JSNXSheets-Local-v78.5.html)
+- [Launch JSNXSheets Local in your browser](https://jsnxsheets.github.io/downloads/JSNXSheets-Local-v78.7.html)
 - [Download for offline use](https://jsnxsheets.github.io/) — use the Download Local button on the project website.
-- [Launch JSNXSheets Cloud v11.12](https://jsnxsheets.github.io/downloads/JSNXSheets-Cloud-v11.12.html) — independent, unofficial MEGA integration; provider approval has not been received.
-- [Cloud v11.12 self-contained Builder](https://jsnxsheets.github.io/downloads/JSNXSheets-Cloud-v11.12-Builder.html)
+- [Launch JSNXSheets Cloud v11.14](https://jsnxsheets.github.io/downloads/JSNXSheets-Cloud-v11.14.html) — independent, unofficial MEGA integration; provider approval has not been received.
+- [Cloud v11.14 self-contained Builder](https://jsnxsheets.github.io/downloads/JSNXSheets-Cloud-v11.14-Builder.html)
 - [Read the User Guide](https://jsnxsheets.github.io/help/)
-- [View the application source](downloads/JSNXSheets-Local-v78.5.html)
+- [View the application source](downloads/JSNXSheets-Local-v78.7.html)
 
 Microsoft Edge is the primary tested browser. For disconnected environments, download the standalone HTML file, save it locally, and open it directly in a supported browser. No installation, local web server, account, or external JavaScript runtime library is required for the Local edition.
 
@@ -28,7 +28,7 @@ GitHub Pages delivers the application itself; workbook processing takes place in
 | Workbook management | Multiple worksheets; create, rename, color, reorder and delete tabs; local file opening, saving and drag-and-drop import; independent application windows. |
 | Editing | Cell and formula bars, rectangular and nonadjacent selections, row and column operations, fill/copy and number/date series, relative and absolute references, Undo/Redo. |
 | Clipboard | Copy and paste, paste values, values plus number formats, formatting only, transposed values and transposed linked formulas. |
-| Calculations | Independent formula engine with 193 recognized function names in v78.5, including conditional aggregation, lookup, date and financial calculations; cross-sheet references and formula diagnostics. |
+| Calculations | Independent formula engine with 193 recognized function names in v78.7, including conditional aggregation, lookup, date and financial calculations; cross-sheet references and formula diagnostics. |
 | Formatting | Fonts, sizes, bold, italic, underline, alignment, wrapping, fill and text colors, borders, merged cells, currency, date, percentage and custom numeric formats. |
 | Data management | Selection-scoped Find and Replace, result-aware color matches, filtering, sorting by up to four levels, conversion of formulas to values and True Text. |
 | Worksheet presentation | Adjustable row heights and column widths with point/pixel resize feedback, fine-scroll controls at both ends of each scrollbar, auto-fit, frozen panes, gridline controls, worksheet zoom from 25% to 200%, remembered cell and scroll positions. |
@@ -42,9 +42,11 @@ The current editable grid supports up to **10,000 rows and 70 columns per worksh
 
 ## The JSNX workbook format
 
-JSNX (`.jsnx`) is a compressed, portable workbook container built on standard ZIP and UTF-8 JSON. Rather than making workbook data dependent on an opaque binary representation, JSNX retains a Kendo-style JSON workbook payload that can be extracted and inspected with standard ZIP tools after decryption when password-protected.
+See the [JSNX Format Family](https://jsnxsheets.github.io/format/) page for the reason for the application-specific `.jsnxs` (Sheets) and `.jsnxd` (Docs) extensions, migration guidance and independent recovery. JSNXDocs is a separate document editor in development; this release does not publish the Docs application.
 
-The format profile is `JSNXSheets.Workbook`. It uses ZIP STORE or DEFLATE compression, ZIP CRC32 and manifest SHA-256 verification of the uncompressed workbook bytes. The application uses browser-native compression and cryptographic APIs, with no third-party compression library required.
+JSNX is a family of compressed, portable ZIP/JSON containers. JSNXSheets now uses `.jsnxs` as its native workbook extension; legacy `.jsnx` files remain readable. The workbook container is built on standard ZIP and UTF-8 JSON. Rather than making workbook data dependent on an opaque binary representation, JSNX retains a Kendo-style JSON workbook payload that can be extracted and inspected with standard ZIP tools after decryption when password-protected.
+
+The format profile is `JSNXSheets.Workbook`. It uses ZIP STORE or DEFLATE compression, ZIP CRC52 and manifest SHA-256 verification of the uncompressed workbook bytes. The application uses browser-native compression and cryptographic APIs, with no third-party compression library required.
 
 ### Two workbook profiles in practice
 
@@ -58,7 +60,11 @@ The format profile is `JSNXSheets.Workbook`. It uses ZIP STORE or DEFLATE compre
 
 A Published export does not change the working file or its save destination. Published workbooks remain editable; publication is not access control or a comprehensive privacy scrubber. Published and historical JSNX exports retain workbook password protection if enabled.
 
-Current v78.5 implementation limits are **256 MiB of uncompressed JSON per revision** and **512 MiB for the complete archive**. Older readers may reject larger workbooks or the additional entries in draft JSNX 1.1.
+Current v78.7 implementation limits are **256 MiB of uncompressed JSON per revision** and **512 MiB for the complete archive**. Older readers may reject larger workbooks or the additional entries in draft JSNX 1.1.
+
+### Native filename migration
+
+New native Sheets saves and exports use `.jsnxs`; legacy `.jsnx` workbooks remain readable. On the next normal Save choose a new `.jsnxs` destination. A verified unchanged archive can be copied byte-for-byte; an edited workbook retains its history and password protection under normal save semantics. The legacy file remains intact; migration refuses populated local destinations and existing remote names. Cloud Auto Save cannot migrate a legacy file automatically. Alternatively close, back up, rename a known workbook and reopen to validate. The container, profile and encryption have not changed. JSON-bound normal Save and explicit XLSX/CSV/JSON exports remain unchanged.
 
 ### Persistent version history
 
@@ -77,9 +83,11 @@ Version history is not a substitute for independent backups. Loss or corruption 
 
 The [original JSNX 1.0 draft specification](format/SPECIFICATION.md) and [original JavaScript reference implementation](format/jsnx.js) describe the earlier two-entry profile and its original 64 MiB limit. The [current User Guide](https://jsnxsheets.github.io/help/#history) documents the newer application behavior, including draft 1.1 history and current capacity limits. The format remains under development; a finalized 1.1 specification has not been published in this repository.
 
-The profile uses established ZIP, JSON, DEFLATE and SHA-256 technologies. It is an independent proposed format, not a registered standard or a claim of compatibility with other uses of the .jsnx extension. The inner ZIP integrity checks detect corruption but do not provide encryption, digital signatures or author authentication. The optional authenticated encryption envelope is specified separately.
+The profile uses established ZIP, JSON, DEFLATE and SHA-256 technologies. It is an independent proposed format, not a registered standard or a claim of compatibility with unrelated uses of these extensions. The inner ZIP integrity checks detect corruption but do not provide encryption, digital signatures or author authentication. The optional authenticated encryption envelope is specified separately.
 
 ## Compatibility and interchange
+
+RC5 corrects Kendo-compatible time editing and drag-fill: time-only values are stored as numeric day fractions, and the formula bar presents readable clock values. Valid clock entry supports AM/PM and seconds; elapsed durations use `[h]:mm`. Unchanged commits retain precision. Time and duration patterns repeat exactly during drag-fill instead of adding whole days; numeric/calendar series and relative formulas remain supported. Existing invalid time text or unintended day increments are not automatically repaired; re-enter or refill from a correct source.
 
 | Format | Purpose |
 | --- | --- |
@@ -98,13 +106,13 @@ Keep the source workbook and verify important calculations and formatting after 
 
 Use **File → Workbook Password** to set, change or remove protection on the next successful save. Protected JSNX uses AES-256-GCM and PBKDF2-SHA-256 (600,000 iterations), encrypting the whole compressed archive, including history and comments. Supported encrypted XLSX imports retain their password for subsequent JSNX saves and XLSX exports. Protected XLSX export uses Office Agile 4.4 AES-256-CBC, SHA-512 and HMAC-SHA-512. Legacy Office encryption, certificate encryption and enterprise rights management are not supported. Independent cryptographic tests passed; actual Excel interoperability was not independently verified. JSON/CSV output, clipboard JSON and printing are not encrypted. Password protection does not retroactively protect older copies or an unlocked session. No password reset or recovery backdoor exists.
 
-Recover the exact original ZIP without the spreadsheet editor using the [standalone offline recovery utility](downloads/JSNX-Recovery.html) or [independent Python script](downloads/jsnx-recover.py) (requires Python 3 and the cryptography package). Then extract the JSON with standard ZIP utilities. The [encryption envelope specification](format/JSNX-Encryption-v1.md) documents the complete byte layout and independent implementation. Encrypted JSNX is not directly readable by WinZip or 7-Zip; unencrypted JSNX remains standard ZIP.
+Recover the exact original ZIP without the spreadsheet editor using the [standalone offline recovery utility](downloads/JSNX-Recovery-Family-v1.1.html) or [independent Python script](downloads/jsnx-recover-family-v1.1.py) (requires Python 3 and the cryptography package). Then extract the JSON with standard ZIP utilities. The [encryption envelope specification](format/JSNX-Encryption-v1.md) documents the complete byte layout and independent implementation. Encrypted JSNX is not directly readable by WinZip or 7-Zip; unencrypted JSNX remains standard ZIP.
 
 ## Architecture and project direction
 
 **Local edition (available):** standalone HTML/CSS/JavaScript, client-side workbook processing, local or user-selected file storage, and operation in disconnected environments. No account or dedicated application server is required. The Local build has a restrictive content security policy that prohibits network connections by the application.
 
-**Cloud edition (public evaluation preview, v11.12 / RC3):** shares the Local workbook architecture and adds optional direct MEGA.io storage integration, verified workbook transfers, Fast/Strict verification modes, optional protected session restoration and nonintrusive background Auto Save. Edits made during an automatic upload remain pending for the next save. The standard build loads the pinned, independent MIT-licensed MEGAJS 1.3.10 SDK; the separate Builder verifies and embeds the SDK into a self-contained HTML copy. Internet access is still required for MEGA authentication and transfers.
+**Cloud edition (public evaluation preview, v11.14 / RC5):** shares the Local workbook architecture and adds optional direct MEGA.io storage integration, verified workbook transfers, Fast/Strict verification modes, optional protected session restoration and nonintrusive background Auto Save. Edits made during an automatic upload remain pending for the next save. The standard build loads the pinned, independent MIT-licensed MEGAJS 1.3.10 SDK; the separate Builder verifies and embeds the SDK into a self-contained HTML copy. Internet access is still required for MEGA authentication and transfers.
 
 **Provider approval:** JSNXSheets Cloud is an independent, unofficial integration. MEGA approval has not been received. Use is subject to [MEGA's terms](https://mega.io/terms); continued API access is not assured. Do not rely on a Cloud preview as the sole copy of important data. See [Cloud Help](https://jsnxsheets.github.io/help/#cloud) for session protection, Auto Save, verification limitations and backup guidance.
 
